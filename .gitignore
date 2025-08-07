@@ -28,6 +28,18 @@ yarn-error.log*
 # Vercel
 .vercel
 
+# Deployment folders
+/deploy
+/netlify-deploy
+
+# Large media files
+*.mp4
+*.mov
+*.webm
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local Netlify folder
+.netlify

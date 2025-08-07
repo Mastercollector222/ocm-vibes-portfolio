@@ -1,21 +1,16 @@
+import VideoPlayer from '@/components/VideoPlayer';
+
 export default function VideoTest() {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-8">
       <div className="max-w-4xl w-full">
         <h1 className="text-white text-2xl mb-4">Video Test Page</h1>
         
-        {/* Simple video test */}
-        <video
-          className="w-full border border-white"
-          controls
-          preload="auto"
-          onError={(e) => console.error('Video error:', e)}
-          onLoadStart={() => console.log('Video loading started')}
-          onCanPlay={() => console.log('Video can play')}
-        >
-          <source src="/ocm-demo-video.mp4" type="video/mp4" />
-          Video not supported
-        </video>
+        {/* Simple video test - using client component */}
+        <VideoPlayer 
+          src="/ocm-demo-video.mp4" 
+          className="w-full border border-white" 
+        />
         
         {/* Direct link test */}
         <div className="mt-4">
