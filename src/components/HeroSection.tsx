@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowDown, MessageCircle, Zap } from 'lucide-react'
+import VideoPlayer from './VideoPlayer'
 
 const HeroSection = () => {
   return (
@@ -61,24 +62,13 @@ const HeroSection = () => {
                 🎬 <span className="text-ocm-orange">See My Work in Action</span>
               </h3>
               <div className="relative rounded-2xl overflow-hidden glass-effect p-4 hover-lift">
-                <video
+                {/* Replace with your YouTube video ID */}
+                <VideoPlayer
+                  src="oTGzK3xHg5Y" /* Replace this with your actual YouTube video ID or URL */
                   className="w-full h-auto rounded-xl shadow-2xl"
-                  controls
-                  preload="auto"
-                  muted
-                  playsInline
-                  onError={(e) => console.error('Video error:', e)}
-                  onLoadStart={() => console.log('Video loading started')}
-                  onCanPlay={() => console.log('Video can play')}
-                >
-                  <source src="/ocm-demo-video.mp4" type="video/mp4" />
-                  <p className="text-white p-4">
-                    Your browser does not support the video tag. 
-                    <a href="/ocm-demo-video.mp4" className="text-ocm-orange underline" download>
-                      Download the video instead
-                    </a>
-                  </p>
-                </video>
+                  controls={true}
+                  muted={true}
+                />
                 <div className="absolute inset-0 rounded-xl ring-1 ring-white/10 pointer-events-none"></div>
               </div>
 

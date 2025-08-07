@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { MessageSquare, Image, Video, TrendingUp, Heart } from 'lucide-react'
+import VideoPlayer from './VideoPlayer'
 
 const ContentSection = () => {
   const contentSamples = [
@@ -13,7 +14,8 @@ const ContentSection = () => {
       icon: <span className="text-lg font-bold">𝕏</span>,
       color: "from-blue-500 to-blue-600",
       link: "https://x.com/RtoshiNakamoto/status/1948548995217064352",
-      videoFile: "DogisKing.mp4"
+      videoFile: "DogisKing.mp4",
+      youtubeId: "2XwcZTQHgEU" // Replace with your YouTube video ID
     },
     {
       type: "X Post",
@@ -23,7 +25,8 @@ const ContentSection = () => {
       icon: <span className="text-lg font-bold">𝕏</span>,
       color: "from-pink-500 to-purple-600",
       link: "https://x.com/RtoshiNakamoto/status/1947019510768173565",
-      videoFile: "DOGmeme.mp4"
+      videoFile: "DOGmeme.mp4",
+      youtubeId: "32bpdf0CXWE" // Replace with your YouTube video ID
     },
     {
       type: "X Post",
@@ -31,9 +34,10 @@ const ContentSection = () => {
       preview: "Third example of my authentic X content - showcasing creative video content and community engagement with crypto culture.",
       metrics: { link: "View Post", platform: "X.com", engagement: "Live" },
       icon: <span className="text-lg font-bold">𝕏</span>,
-      color: "from-indigo-500 to-purple-600",
-      link: "https://x.com/RtoshiNakamoto/status/1948533657074880722",
-      videoFile: "Scrollofdog.mp4"
+      color: "from-green-500 to-teal-600",
+      link: "https://x.com/RtoshiNakamoto/status/1946989310923571647",
+      videoFile: "Scrollofdog.mp4",
+      youtubeId: "mq3y5fqxl_U" // Replace with your YouTube video ID
     },
     {
       type: "X Post",
@@ -52,7 +56,8 @@ const ContentSection = () => {
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-green-500 to-emerald-600",
-      videoFile: "Demo1.mp4"
+      videoFile: "Demo1.mp4",
+      youtubeId: "FSqn7JC7DiE" // Replace with your YouTube video ID
     },
     {
       type: "OCM Edit",
@@ -61,7 +66,8 @@ const ContentSection = () => {
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-orange-500 to-red-600",
-      videoFile: "Demo2.mp4"
+      videoFile: "Demo2.mp4",
+      youtubeId: "H_ijc92mPLQ" // Replace with your YouTube video ID
     },
     {
       type: "OCM Edit",
@@ -70,7 +76,8 @@ const ContentSection = () => {
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-purple-500 to-pink-600",
-      videoFile: "Demo3.mp4"
+      videoFile: "Demo3.mp4",
+      youtubeId: "kGORixwO2l8" // Replace with your YouTube video ID
     },
     {
       type: "OCM Edit",
@@ -79,7 +86,8 @@ const ContentSection = () => {
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-cyan-500 to-blue-600",
-      videoFile: "Demo4.mp4"
+      videoFile: "Demo4.mp4",
+      youtubeId: "sXeKkPOhgRw" // Replace with your YouTube video ID
     },
     {
       type: "Music Creation",
@@ -190,14 +198,12 @@ const ContentSection = () => {
                   {/* Video Player */}
                   {content.videoFile && (
                     <div className="mb-4 rounded-lg overflow-hidden">
-                      <video 
-                        controls 
+                      <VideoPlayer
+                        src={content.youtubeId || "YOUTUBE_ID_NEEDED"} /* Replace with actual YouTube IDs */
                         className="w-full h-auto rounded-lg"
-                        preload="metadata"
-                      >
-                        <source src={`/${content.videoFile}`} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
+                        controls={true}
+                        muted={false}
+                      />
                     </div>
                   )}
                   

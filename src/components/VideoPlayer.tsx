@@ -1,43 +1,52 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import YouTubeEmbed from './YouTubeEmbed';
 
 interface VideoPlayerProps {
   src: string;
   className?: string;
+  title?: string;
+  autoplay?: boolean;
+  startAt?: number;
+  controls?: boolean;
+  loop?: boolean;
+  muted?: boolean;
 }
 
-export default function VideoPlayer({ src, className = '' }: VideoPlayerProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const videoElement = videoRef.current;
-    if (!videoElement) return;
-
-    const handleError = (e: Event) => console.error('Video error:', e);
-    const handleLoadStart = () => console.log('Video loading started');
-    const handleCanPlay = () => console.log('Video can play');
-
-    videoElement.addEventListener('error', handleError);
-    videoElement.addEventListener('loadstart', handleLoadStart);
-    videoElement.addEventListener('canplay', handleCanPlay);
-
-    return () => {
-      videoElement.removeEventListener('error', handleError);
-      videoElement.removeEventListener('loadstart', handleLoadStart);
-      videoElement.removeEventListener('canplay', handleCanPlay);
-    };
-  }, []);
-
+export default function VideoPlayer({ 
+  src, 
+  className = '',
+  title,
+  autoplay,
+  startAt,
+  controls,
+  loop,
+  muted
+}: VideoPlayerProps) {
+  // Check if the source is a YouTube URL or ID
+  const isYouTube = src.includes('youtube.com') || src.includes('youtu.be') || !src.includes('/');
+  
+  if (isYouTube) {
+    return (
+      <YouTubeEmbed
+        videoId={src}
+        className={className}
+        title={title}
+        autoplay={autoplay}
+        startAt={startAt}
+        controls={controls}
+        loop={loop}
+        muted={muted}
+      />
+    );
+  }
+  
+  // Fallback for local videos (though these should be replaced with YouTube links)
   return (
-    <video
-      ref={videoRef}
-      className={className}
-      controls
-      preload="auto"
-    >
-      <source src={src} type="video/mp4" />
-      Video not supported
-    </video>
+    <div className={`relative ${className}`}>
+      <p className="text-red-500 p-4 border border-red-500 rounded">
+        Local video files are no longer supported. Please provide a YouTube link for: {src}
+      </p>
+    </div>
   );
 }
