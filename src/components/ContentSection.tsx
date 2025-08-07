@@ -96,7 +96,7 @@ const ContentSection = () => {
       metrics: { type: "Audio", format: "MP3", style: "Original" },
       icon: <Video className="h-5 w-5" />,
       color: "from-rose-500 to-pink-600",
-      audioFile: "song.mp3"
+      youtubeId: "Y9eLXp3vFiA" // Replace with your YouTube video ID for the music track
     }
   ]
 
@@ -157,7 +157,7 @@ const ContentSection = () => {
               </p>
 
               {/* Media Content Display */}
-              {(content.videoFile || content.audioFile || content.imageFile || (content.link && content.type === "X Post")) && (
+              {(content.videoFile || content.youtubeId || content.imageFile || (content.link && content.type === "X Post")) && (
                 <div className="mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-4">
                   {content.type === "X Post" && (
                     <div className="flex items-center gap-3 mb-3">
@@ -196,10 +196,10 @@ const ContentSection = () => {
                   )}
                   
                   {/* Video Player */}
-                  {content.videoFile && (
+                  {content.videoFile && content.youtubeId && (
                     <div className="mb-4 rounded-lg overflow-hidden">
                       <VideoPlayer
-                        src={content.youtubeId || "YOUTUBE_ID_NEEDED"} /* Replace with actual YouTube IDs */
+                        src={content.youtubeId}
                         className="w-full h-auto rounded-lg"
                         controls={true}
                         muted={false}
@@ -207,17 +207,15 @@ const ContentSection = () => {
                     </div>
                   )}
                   
-                  {/* Audio Player */}
-                  {content.audioFile && (
-                    <div className="mb-4 rounded-lg overflow-hidden bg-slate-700/50 p-4">
-                      <audio 
-                        controls 
-                        className="w-full"
-                        preload="metadata"
-                      >
-                        <source src={`/${content.audioFile}`} type="audio/mpeg" />
-                        Your browser does not support the audio tag.
-                      </audio>
+                  {/* YouTube Player for Music */}
+                  {content.youtubeId && !content.videoFile && (
+                    <div className="mb-4 rounded-lg overflow-hidden">
+                      <VideoPlayer
+                        src={content.youtubeId}
+                        className="w-full h-auto rounded-lg"
+                        controls={true}
+                        muted={false}
+                      />
                     </div>
                   )}
                   
