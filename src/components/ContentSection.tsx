@@ -245,8 +245,8 @@ const ContentSection = () => {
                     )}
                     {content.type === "X Post" && (
                       <>
-                        🎬 <strong>Original Video Content</strong><br/>
-                        This video showcases my content creation style and engagement with Web3 culture and meme trends.
+                        📱 <strong>X Post Content</strong><br/>
+                        X Post from my X account click to see actual post.
                       </>
                     )}
                   </div>
