@@ -167,16 +167,6 @@ const ContactSection = () => {
             
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <motion.a
-                href="mailto:vibes@metagood.com?subject=OCM Vibes Marketer Application - Ryan Miller&body=Hi OCM team!%0A%0AI'm Ryan Miller (@RtoshiNakamoto) and I'm excited to discuss how I can contribute to the OCM community as your next Vibes Marketer.%0A%0ACheck out my portfolio at: [Your Portfolio URL]%0A%0AX: https://x.com/RtoshiNakamoto%0ADiscord ID: 396783138057224192%0AEmail: ryanmiller2417@gmail.com%0A%0ALet's connect and build the OCM future together!%0A%0ABest,%0ARyan"
-                className="px-8 py-4 bg-gradient-to-r from-ocm-orange to-ocm-purple text-white font-semibold rounded-full hover-lift neon-glow flex items-center gap-2"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Mail className="h-5 w-5" />
-                Send Application
-              </motion.a>
-              
-              <motion.a
                 href="https://x.com/RtoshiNakamoto"
                 className="px-8 py-4 border-2 border-ocm-gold text-ocm-gold font-semibold rounded-full hover:bg-ocm-gold hover:text-slate-900 transition-all duration-300 flex items-center gap-2"
                 whileHover={{ scale: 1.05 }}

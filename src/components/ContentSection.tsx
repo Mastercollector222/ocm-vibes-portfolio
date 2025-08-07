@@ -42,12 +42,12 @@ const ContentSection = () => {
     {
       type: "X Post",
       title: "Visual Content from @RtoshiNakamoto",
-      preview: "Fourth example of my authentic X content - showcasing visual content creation and community engagement.",
+      preview: "X post that shows that I get around 3000 views on an On Chain Monkey Post.",
       metrics: { link: "View Post", platform: "X.com", engagement: "Live" },
       icon: <span className="text-lg font-bold">𝕏</span>,
       color: "from-emerald-500 to-teal-600",
       link: "https://x.com/RtoshiNakamoto/status/1947676890178724063",
-      imageFile: "post.jpg"
+      imageUrl: "https://pbs.twimg.com/media/GweJxpkW4AAF4_Q?format=jpg&name=medium"
     },
     {
       type: "OCM Edit",
@@ -62,7 +62,7 @@ const ContentSection = () => {
     {
       type: "OCM Edit",
       title: "OCM Demo Video 2",
-      preview: "Another example of my OCM-focused content creation - capturing the essence of the OnChainMonkey community and culture.",
+      preview: "Another example of my OCM-focused content creation - ",
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-orange-500 to-red-600",
@@ -72,7 +72,7 @@ const ContentSection = () => {
     {
       type: "OCM Edit",
       title: "OCM Demo Video 3",
-      preview: "Third showcase of my OCM video editing capabilities - demonstrating versatility and deep understanding of the OCM brand aesthetic.",
+      preview: "Third showcase of my OCM video editing capabilities - ",
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-purple-500 to-pink-600",
@@ -82,7 +82,7 @@ const ContentSection = () => {
     {
       type: "OCM Edit",
       title: "OCM Demo Video 4",
-      preview: "Ultimate showcase of my OCM video editing mastery - comprehensive demonstration of brand alignment and creative execution.",
+      preview: "Ultimate showcase of my OCM video editing mastery - ",
       metrics: { type: "Video Edit", software: "VEO 3", style: "OCM Vibes" },
       icon: <Video className="h-5 w-5" />,
       color: "from-cyan-500 to-blue-600",
@@ -157,7 +157,7 @@ const ContentSection = () => {
               </p>
 
               {/* Media Content Display */}
-              {(content.videoFile || content.youtubeId || content.imageFile || (content.link && content.type === "X Post")) && (
+              {(content.videoFile || content.youtubeId || content.imageUrl || (content.link && content.type === "X Post")) && (
                 <div className="mb-4 rounded-lg overflow-hidden bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 p-4">
                   {content.type === "X Post" && (
                     <div className="flex items-center gap-3 mb-3">
@@ -220,10 +220,10 @@ const ContentSection = () => {
                   )}
                   
                   {/* Image Display */}
-                  {content.imageFile && (
+                  {content.imageUrl && (
                     <div className="mb-4 rounded-lg overflow-hidden">
                       <img 
-                        src={`/${content.imageFile}`}
+                        src={content.imageUrl}
                         alt={content.title}
                         className="w-full h-auto rounded-lg"
                       />
