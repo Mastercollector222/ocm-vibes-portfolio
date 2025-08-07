@@ -3,9 +3,22 @@
 import { motion } from 'framer-motion'
 import { Mail, MessageCircle, ExternalLink, Send, Zap, Copy } from 'lucide-react'
 import { useState } from 'react'
+import YouTubeEmbed from './YouTubeEmbed'
 
 const ContactSection = () => {
   const [copied, setCopied] = useState(false)
+  
+  // YouTube video IDs for the featured videos
+  const youtubeVideos = [
+    {
+      id: "yzryIh9iC-E", // Replace with your first YouTube video ID
+      title: "OCM Featured Video 1"
+    },
+    {
+      id: "nIjsiTx_58A", // Replace with your second YouTube video ID
+      title: "OCM Featured Video 2"
+    }
+  ]
 
   const copyDiscordId = () => {
     navigator.clipboard.writeText('396783138057224192')
@@ -63,10 +76,27 @@ const ContactSection = () => {
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
             Let's Build the <span className="text-ocm-orange">OCM Future</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
             Ready to amplify the OCM orbit and take the community to new heights? 
             Let's connect and discuss how I can contribute to OCM's mission.
           </p>
+          
+          {/* Featured YouTube Videos */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
+            {youtubeVideos.map((video, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.2 }}
+                viewport={{ once: true }}
+                className="glass-effect p-4 rounded-xl overflow-hidden"
+              >
+                <h4 className="text-lg font-semibold text-white mb-3">{video.title}</h4>
+                <YouTubeEmbed videoId={video.id} className="rounded-lg overflow-hidden" />
+              </motion.div>
+            ))}
+          </div>
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
